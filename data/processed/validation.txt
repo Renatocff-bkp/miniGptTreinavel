@@ -1,0 +1,21 @@
+Existe uma regra importante: um token não pode olhar para o futuro. Durante o treino o modelo vê a frase inteira, mas cada posição só pode usar o que veio antes dela. Essa regra se chama máscara causal. Sem ela o modelo trapacearia, copiando a resposta que está logo à frente.
+
+Quando a loss de treino continua caindo mas a loss de validação começa a subir, o modelo está decorando o texto de treino. Isso se chama overfitting. O TinyGPT guarda o checkpoint com a menor loss de validação e para o treino quando ela deixa de melhorar.
+
+Dados de clientes nunca devem ser copiados para computadores pessoais nem enviados por aplicativos de mensagem. Quando for preciso compartilhar uma informação sensível, use as pastas protegidas da empresa e conceda acesso apenas a quem realmente precisa.
+
+Em caso de dúvida sobre qualquer regra deste manual, pergunte. Ninguém espera que uma pessoa nova saiba tudo no primeiro dia. Perguntar cedo evita retrabalho e ajuda a melhorar este próprio manual.
+
+Toda alteração deve manter o projeto funcionando. Antes de enviar, rode os testes e a verificação de tipos. Se algo quebrou, conserte antes de pedir revisão.
+
+Aprender é parte do trabalho de engenharia. Reserve tempo para ler código de outras pessoas, estudar fundamentos e experimentar ideias novas em protótipos pequenos, como este mini modelo de linguagem.
+
+Era uma vez uma estrada que não levava a lugar nenhum. As pessoas caminhavam por ela só pelo prazer de caminhar. No fim da estrada havia um banco de madeira, e quem chegava até ali sentava, olhava o céu e voltava contente.
+
+Era uma vez uma bicicleta velha esquecida em uma garagem. Um menino a encontrou, trocou os pneus, limpou a corrente e pintou o quadro de azul. Na primeira volta pelo bairro, a bicicleta rangeu como quem ri depois de muito tempo calada.
+
+Pergunta: O que é overfitting?
+Resposta: É quando o modelo decora o texto de treino e piora em textos novos. A loss de treino cai e a loss de validação sobe.
+
+Pergunta: Qual a diferença entre o tokenizador de caracteres e o BPE?
+Resposta: O tokenizador de caracteres usa uma letra por token. O BPE junta pares de símbolos frequentes e cria tokens maiores, como sílabas e palavras curtas.

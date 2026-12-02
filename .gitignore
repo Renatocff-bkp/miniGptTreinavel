@@ -1,0 +1,41 @@
+# Dependências (recriadas com "npm install")
+node_modules/
+
+# Logs e diagnósticos
+*.log
+npm-debug.log*
+*.cpuprofile
+*.heapprofile
+
+# Arquivos temporários do treino (checkpoint em gravação)
+*.tmp
+
+# Checkpoints de experimentos locais. Só os artefatos oficiais vão para o repositório.
+artifacts/*
+!artifacts/tinygpt.json
+!artifacts/tinygpt-report.md
+!artifacts/tinygpt-history.csv
+!artifacts/tinygpt-bpe.json
+!artifacts/tinygpt-bpe-report.md
+!artifacts/tinygpt-bpe-history.csv
+
+# Saídas de build, caso alguém compile o TypeScript
+dist/
+build/
+*.tsbuildinfo
+coverage/
+
+# Variáveis de ambiente
+.env
+.env.*
+
+# Sistema operacional e editores
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+
+# Configurações locais do Claude Code
+.claude/

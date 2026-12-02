@@ -1,0 +1,34 @@
+{
+  "name": "tinygpt-m5d2",
+  "version": "1.0.0",
+  "description": "Mini GPT treinável (tokenização, embeddings, atenção causal, cross-entropy e loop de treino) em TypeScript puro, sem frameworks de ML.",
+  "private": true,
+  "license": "ISC",
+  "type": "commonjs",
+  "engines": {
+    "node": ">=22.0.0",
+    "npm": ">=10.0.0"
+  },
+  "scripts": {
+    "prepare-data": "tsx src/interface/cli/main.ts prepare",
+    "train": "tsx src/interface/cli/main.ts train",
+    "train:quick": "tsx src/interface/cli/main.ts train --preset quick",
+    "generate": "tsx src/interface/cli/main.ts generate",
+    "chat": "tsx src/interface/cli/main.ts generate --interactive",
+    "inspect": "tsx src/interface/cli/main.ts inspect",
+    "evaluate": "tsx src/interface/cli/main.ts evaluate",
+    "cli": "tsx src/interface/cli/main.ts",
+    "help": "tsx src/interface/cli/main.ts help",
+    "typecheck": "tsc --noEmit",
+    "test": "tsx --test --test-reporter=spec \"tests/**/*.test.ts\"",
+    "check": "npm run typecheck && npm test",
+    "format": "prettier --write \"src/**/*.ts\" \"tests/**/*.ts\"",
+    "lint": "prettier --check \"src/**/*.ts\" \"tests/**/*.ts\""
+  },
+  "devDependencies": {
+    "@types/node": "^22.19.0",
+    "prettier": "^3.10.1",
+    "tsx": "^4.23.0",
+    "typescript": "^7.0.2"
+  }
+}

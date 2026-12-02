@@ -1,0 +1,210 @@
+Um modelo de linguagem é um programa que aprende a prever o próximo pedaço de um texto. Ele lê o começo de uma frase e calcula quais continuações são mais prováveis. Depois escolhe uma delas, acrescenta ao texto e repete o processo.
+
+O texto não entra no modelo como palavras. Primeiro ele passa por um tokenizador, que corta o texto em pedaços chamados tokens. Cada token recebe um número inteiro, o seu id. No TinyGPT, cada caractere é um token: a letra a tem um id, o espaço tem outro id e a quebra de linha tem outro.
+
+O conjunto de todos os tokens que o modelo conhece se chama vocabulário. Se o vocabulário tem oitenta tokens, o modelo precisa escolher, a cada passo, uma entre oitenta classes. Por isso dizemos que prever o próximo token é um problema de classificação com muitas classes.
+
+Um id sozinho não carrega significado. O número doze não é maior nem menor que o número três em nenhum sentido útil. Por isso o modelo troca cada id por um vetor de números, chamado embedding. O embedding é uma linha de uma tabela que o modelo aprende durante o treino.
+
+No começo do treino a tabela de embeddings é aleatória. Com o tempo, tokens que aparecem em situações parecidas acabam com vetores parecidos. As vogais ficam perto umas das outras, os sinais de pontuação formam outro grupo e as letras que costumam começar palavras formam outro.
+
+A ordem dos tokens também importa. A frase o cachorro mordeu o homem não é igual à frase o homem mordeu o cachorro. Para saber a posição de cada token, o modelo soma ao embedding do token um segundo vetor, o embedding de posição. Assim o mesmo caractere na posição um e na posição vinte vira dois vetores diferentes.
+
+Depois dos embeddings vem a atenção. A atenção permite que cada token consulte os tokens anteriores e decida quais deles são importantes naquele momento. É como ler uma frase e voltar os olhos para a palavra que explica a palavra atual.
+
+Para fazer essa consulta, cada token gera três vetores: a pergunta, a chave e o valor. A pergunta diz o que o token está procurando. A chave diz o que cada token oferece. O valor é a informação que será entregue se houver interesse.
+
+O modelo compara a pergunta de um token com as chaves de todos os tokens anteriores. Quanto mais parecidas, maior a nota. As notas passam por uma softmax, que as transforma em pesos positivos que somam um. No fim, o token recebe uma mistura dos valores, ponderada por esses pesos.
+
+O TinyGPT usa várias cabeças de atenção ao mesmo tempo. Cada cabeça aprende a prestar atenção em uma coisa diferente. Uma cabeça pode olhar para o caractere anterior, outra para o começo da palavra e outra para o último espaço.
+
+Depois da atenção, cada posição passa por uma pequena rede chamada camada feed forward. Ela expande o vetor, aplica uma função não linear e o comprime de volta. A atenção mistura informação entre posições; a camada feed forward processa a informação dentro de cada posição.
+
+Atenção e feed forward formam um bloco transformer. O modelo empilha alguns blocos. Em cada bloco existe um atalho chamado conexão residual, que soma a entrada à saída. O atalho ajuda o gradiente a chegar até as primeiras camadas durante o treino.
+
+Antes de cada parte do bloco existe uma normalização de camada. Ela ajusta os números de cada vetor para que tenham média zero e variação parecida. Isso deixa o treino mais estável e evita que os valores cresçam sem controle.
+
+No final, o vetor da última posição passa por uma camada linear que produz uma nota para cada token do vocabulário. Essas notas se chamam logits. A softmax transforma os logits em probabilidades. O token com maior probabilidade é o palpite mais forte do modelo.
+
+Para treinar, o modelo compara essas probabilidades com o token que realmente veio a seguir. A medida usada é a entropia cruzada. Ela vale pouco quando o modelo deu probabilidade alta ao token correto e vale muito quando o modelo deu probabilidade baixa.
+
+Um modelo que não aprendeu nada distribui a probabilidade igualmente entre todos os tokens. Nesse caso a entropia cruzada é igual ao logaritmo natural do tamanho do vocabulário. Com oitenta tokens, o valor inicial esperado é perto de quatro vírgula trinta e oito. Se a loss cai abaixo disso, o modelo está aprendendo alguma coisa.
+
+O gradiente diz em que direção cada peso deve mudar para diminuir a loss. O algoritmo de retropropagação calcula esse gradiente camada por camada, do fim para o começo. Depois um otimizador, como o AdamW, atualiza os pesos com pequenos passos.
+
+O treino repete esse ciclo milhares de vezes: sortear trechos do texto, prever o próximo token em cada posição, medir o erro e ajustar os pesos. A cada tanto, o modelo é avaliado em um texto que ele nunca viu no treino, chamado conjunto de validação.
+
+Para gerar texto, o modelo recebe um começo, chamado prompt. Ele calcula as probabilidades do próximo token, sorteia um token, acrescenta ao texto e repete. Esse processo se chama geração autorregressiva, porque cada token novo depende dos tokens que o próprio modelo acabou de escrever.
+
+A temperatura controla o sorteio. Com temperatura baixa, o modelo escolhe quase sempre o token mais provável e o texto fica repetitivo. Com temperatura alta, tokens improváveis ganham chance e o texto fica mais criativo, mas também mais confuso.
+
+O top k limita o sorteio aos k tokens mais prováveis. Assim o modelo não escolhe um token muito improvável só por azar. Juntos, temperatura e top k equilibram coerência e variedade.
+
+O modelo só enxerga uma janela de contexto de tamanho fixo. Se o texto for maior que a janela, os tokens mais antigos são descartados. Por isso um modelo pequeno esquece o começo de um texto longo e pode mudar de assunto no meio de um parágrafo.
+
+Bem-vindo à Vila Lumen, uma empresa fictícia de tecnologia criada para este estudo. Este manual reúne as regras do dia a dia, os canais de contato e as boas práticas do time. Leia com calma e guarde o link para consultar sempre que precisar.
+
+O horário de trabalho é flexível. Cada pessoa organiza a própria agenda, desde que esteja disponível entre dez da manhã e quatro da tarde para reuniões e conversas com o time. Fora desse período, cada um decide o melhor horário para trabalhar com foco.
+
+O trabalho remoto é permitido até três dias por semana. Os dias de escritório são terça e quinta, quando acontecem as reuniões de planejamento e os encontros entre as equipes. Quem precisar trabalhar de casa em um dia de escritório deve avisar o líder com antecedência.
+
+As férias podem ser divididas em até três períodos. Um dos períodos precisa ter pelo menos quatorze dias. O pedido de férias deve ser feito com trinta dias de antecedência no portal interno, para que o time consiga reorganizar as entregas.
+
+Toda segunda-feira acontece a reunião de alinhamento, que dura no máximo trinta minutos. Cada pessoa conta o que pretende entregar na semana e se existe algum bloqueio. A reunião não serve para resolver problemas longos; esses assuntos seguem em conversas separadas.
+
+As dúvidas sobre benefícios devem ser enviadas para a equipe de pessoas pelo canal de atendimento interno. O prazo de resposta é de até dois dias úteis. Em casos urgentes, o líder imediato pode ajudar a encaminhar o pedido.
+
+O vale-refeição é creditado no último dia útil de cada mês. O plano de saúde cobre o colaborador e seus dependentes, sem custo adicional. O auxílio para trabalho remoto ajuda a pagar internet e energia nos dias em que a pessoa trabalha de casa.
+
+Os equipamentos de trabalho são emprestados pela empresa. Cada pessoa recebe um computador, um monitor e um fone de ouvido. Em caso de defeito, abra um chamado para o suporte técnico e não tente consertar o equipamento sozinho.
+
+As senhas são pessoais e não devem ser compartilhadas. Use o gerenciador de senhas da empresa e ative a verificação em duas etapas em todas as contas de trabalho. Se suspeitar de um acesso estranho, avise a equipe de segurança imediatamente.
+
+O programa de mentoria acompanha cada pessoa nova durante os três primeiros meses. A mentora ou o mentor ajuda com dúvidas técnicas, apresenta as pessoas do time e explica como as decisões são tomadas. As conversas de mentoria acontecem uma vez por semana.
+
+A avaliação de desempenho acontece duas vezes por ano. Ela considera as entregas, a colaboração com o time e o desenvolvimento de novas habilidades. Antes da conversa com o líder, cada pessoa preenche uma autoavaliação curta.
+
+A empresa oferece um orçamento anual para cursos, livros e conferências. Para usar o orçamento, basta registrar o pedido no portal e explicar como o aprendizado ajuda no trabalho. Depois do curso, a pessoa compartilha um resumo do que aprendeu com o time.
+
+Na Vila Lumen, errar faz parte do processo. Quando algo dá errado em produção, o time escreve um relatório sem culpados, descrevendo o que aconteceu, o impacto e o que será feito para evitar que o problema se repita. O objetivo é melhorar o sistema, não apontar pessoas.
+
+As decisões importantes são registradas em documentos curtos, com o contexto, as opções avaliadas e a escolha final. Assim qualquer pessoa pode entender por que uma decisão foi tomada, mesmo meses depois.
+
+A comunicação escrita é preferida para assuntos que não são urgentes. Mensagens claras economizam reuniões. Antes de enviar uma mensagem, revise se ela responde a três perguntas: o que aconteceu, o que você precisa e até quando.
+
+O canal geral é usado para avisos que interessam a toda a empresa. Conversas de projeto acontecem nos canais de cada equipe. Mensagens diretas são reservadas para assuntos pessoais ou rápidos.
+
+Cada equipe tem autonomia para escolher suas ferramentas, desde que respeite as regras de segurança e de privacidade. Ferramentas novas que guardam dados de clientes precisam passar por uma revisão da equipe de segurança antes de serem usadas.
+
+O escritório tem salas silenciosas para quem precisa de concentração e salas de reunião que podem ser reservadas pelo calendário. A cozinha é compartilhada; lave a sua louça e mantenha a geladeira organizada.
+
+O protótipo de inteligência artificial da Vila Lumen é o TinyGPT. Ele foi criado para que o time entenda como um modelo de linguagem funciona por dentro antes de contratar serviços caros. O TinyGPT roda em qualquer computador e pode ser treinado com os textos da própria empresa.
+
+Um bom código é escrito para pessoas, não só para computadores. O computador entende qualquer nome de variável, mas a próxima pessoa que abrir o arquivo precisa entender a intenção. Prefira nomes que expliquem o que o valor representa.
+
+Funções pequenas são mais fáceis de testar e de entender. Quando uma função começa a fazer muitas coisas, divida o trabalho em partes com nomes claros. Cada parte deve ter uma responsabilidade bem definida.
+
+Separe as regras do negócio dos detalhes de infraestrutura. A regra que calcula um valor não deve saber se os dados vieram de um arquivo, de um banco de dados ou de uma requisição. Essa separação permite trocar a infraestrutura sem reescrever a regra.
+
+No TinyGPT, a camada de domínio contém o tensor, as camadas da rede, a loss, o otimizador e os tokenizadores. Ela não lê arquivos nem escreve no terminal. A camada de aplicação organiza os casos de uso, como treinar, avaliar e gerar texto.
+
+A camada de infraestrutura cuida de arquivos e checkpoints. A camada de interface recebe os comandos do terminal e mostra os resultados. Cada camada conhece apenas a camada de dentro, nunca a de fora.
+
+Testes automatizados protegem o código contra regressões. Um teste deve ser rápido, independente e fácil de ler. Quando um teste falha, a mensagem precisa dizer o que era esperado e o que aconteceu.
+
+Em redes neurais, um teste muito útil é a verificação do gradiente. O teste muda um peso por um valor muito pequeno, mede quanto a loss mudou e compara com o gradiente calculado pela retropropagação. Se os dois números forem parecidos, a derivada está correta.
+
+Revisões de código não servem para encontrar culpados. Elas espalham conhecimento pelo time e encontram problemas antes que cheguem ao usuário. Comente o código, não a pessoa, e explique o motivo de cada sugestão.
+
+Mudanças pequenas são revisadas com mais cuidado do que mudanças enormes. Prefira enviar várias alterações curtas, cada uma com um objetivo claro, a enviar uma única alteração com centenas de arquivos.
+
+Configurações não devem ficar espalhadas pelo código. Concentre os valores ajustáveis em um único lugar e dê nomes descritivos a eles. Assim fica fácil experimentar novos valores sem procurar números perdidos em vários arquivos.
+
+Resultados de experimentos precisam ser reproduzíveis. Fixe a semente dos números aleatórios, registre os hiperparâmetros usados e guarde as métricas. Um experimento que ninguém consegue repetir não serve como evidência.
+
+Documentação boa responde às perguntas de quem chega ao projeto: o que ele faz, como instalar, como executar e quais são os limites. Um exemplo que funciona vale mais do que três parágrafos de explicação.
+
+Mensagens de erro também são documentação. Um erro bom diz o que deu errado e sugere o próximo passo. Por exemplo, se o checkpoint não existe, a mensagem deve sugerir rodar o treino.
+
+Desempenho importa, mas primeiro o código precisa estar correto. Meça antes de otimizar e otimize apenas a parte que realmente consome tempo. No TinyGPT, a multiplicação de matrizes é a parte mais cara do treino.
+
+Dependências externas trazem facilidade e também riscos. Cada biblioteca nova precisa de atualização, pode ter falhas de segurança e aumenta o tamanho do projeto. O TinyGPT foi escrito sem bibliotecas de aprendizado de máquina para que cada conta fique visível.
+
+Logs ajudam a entender o que um programa fez. Registre eventos importantes com informação suficiente para investigar um problema, mas nunca registre senhas ou dados pessoais.
+
+Quando um sistema falha, a primeira tarefa é reduzir o impacto para o usuário. Depois o time investiga a causa, corrige o problema e escreve o relatório. Pressa para encontrar a causa antes de conter o problema costuma piorar a situação.
+
+Automatize tarefas repetitivas. Se um comando precisa ser executado sempre na mesma ordem, transforme a sequência em um script. Scripts documentam o processo e evitam esquecimentos.
+
+Era uma vez um farol no alto de uma ilha pequena. Todas as noites, a velha Marta subia os cento e vinte degraus da torre para acender a luz. Os barcos que passavam ao longe nunca viam Marta, mas confiavam na luz que ela acendia.
+
+Era uma vez uma menina chamada Lia que colecionava palavras. Toda vez que ouvia uma palavra nova, ela a escrevia em um papel e guardava em uma caixa de madeira. Quando a caixa ficou cheia, Lia percebeu que podia montar histórias inteiras só com as palavras guardadas.
+
+Era uma vez um relojoeiro que consertava relógios parados. Ele dizia que todo relógio quebrado ainda acerta a hora duas vezes por dia. Por isso nunca jogava fora um relógio, por mais velho que fosse.
+
+Era uma vez um gato cinzento que morava em uma biblioteca. Durante o dia ele dormia sobre os livros de poesia, porque eram os mais quentes. À noite, andava entre as estantes como se procurasse uma história que ainda não tinha sido escrita.
+
+Era uma vez um jardineiro que plantava árvores que ele mesmo nunca veria crescer. Quando perguntavam por que fazia isso, ele respondia que alguém, muito tempo atrás, tinha plantado as árvores que davam sombra ao seu caminho.
+
+Era uma vez uma cidade onde as pessoas falavam baixo para não acordar as montanhas. Diziam que, se as montanhas acordassem, iriam embora caminhando. Um dia uma criança riu alto demais, e a montanha mais próxima apenas se espreguiçou e voltou a dormir.
+
+Era uma vez um pescador que conversava com o mar. Ele contava ao mar os seus problemas, e o mar respondia com o barulho das ondas. O pescador nunca entendia a resposta, mas sempre voltava para casa mais leve.
+
+Era uma vez um robô pequeno que aprendia a escrever lendo uma letra de cada vez. No começo ele só repetia espaços e vogais. Depois aprendeu sílabas, depois palavras inteiras. Um dia escreveu uma frase que fazia sentido e ficou tão surpreso que leu a frase cem vezes.
+
+O robô pequeno descobriu que não entendia as palavras do mesmo jeito que as pessoas. Ele apenas sabia quais letras costumavam vir depois de outras. Mesmo assim, as pessoas gostavam das frases que ele escrevia, porque às vezes elas pareciam poesia.
+
+Era uma vez uma padaria que abria antes do sol nascer. O cheiro de pão quente acordava a rua inteira. O padeiro dizia que o segredo do pão era a paciência: a massa precisava descansar o tempo certo, nem um minuto a menos.
+
+Era uma vez um professor que ensinava matemática com histórias. Para explicar frações, ele dividia uma pizza imaginária. Para explicar probabilidade, ele lançava uma moeda e perguntava à turma qual lado ia cair. Ninguém acertava sempre, e era essa a lição.
+
+Era uma vez uma ponte que unia duas aldeias que não se falavam. Durante anos ninguém atravessou a ponte. Até que um cachorro, sem saber de nada, correu de um lado para o outro levando um chapéu. O dono do chapéu foi buscá-lo, e as duas aldeias voltaram a conversar.
+
+Era uma vez uma chuva que caía só sobre uma casa. Os vizinhos achavam estranho, mas a dona da casa adorava. Ela plantou flores no quintal, e o jardim ficou tão bonito que a cidade inteira passou a visitar a casa da chuva.
+
+Era uma vez um mapa que mudava sozinho. Toda vez que alguém o abria, aparecia um caminho diferente. Os viajantes mais sábios entendiam que o mapa não mostrava para onde ir, e sim para onde ainda não tinham ido.
+
+Era uma vez uma estrela que tinha medo do escuro. Ela brilhava cada vez mais forte para espantar a noite. As outras estrelas explicaram que era justamente o escuro que deixava a sua luz tão bonita, e desde então ela brilhou tranquila.
+
+Era uma vez um carteiro que entregava cartas que ninguém tinha escrito. As cartas diziam coisas simples, como bom dia ou não desista. Ninguém sabia de onde vinham, mas todos esperavam o carteiro na porta.
+
+Era uma vez um eco que morava em um vale. Ele repetia tudo o que as pessoas diziam, mas sempre um pouco mais baixo. Um dia uma menina perguntou ao eco qual era o seu nome, e pela primeira vez o eco ficou em silêncio, pensando.
+
+Era uma vez um livro que só podia ser lido em voz alta. Quem tentava ler em silêncio via as páginas em branco. Por isso as famílias se reuniam à noite, e cada pessoa lia um capítulo para as outras.
+
+Pergunta: O que é o TinyGPT?
+Resposta: É um mini modelo de linguagem treinável, escrito em TypeScript, que aprende a continuar textos a partir de um corpus próprio.
+
+Pergunta: O TinyGPT precisa de internet para funcionar?
+Resposta: Não. Depois de instalado, ele treina e gera texto inteiramente no computador local.
+
+Pergunta: O que é um token?
+Resposta: Um token é o menor pedaço de texto que o modelo enxerga. No modo padrão do TinyGPT, cada caractere é um token.
+
+Pergunta: O que é um embedding?
+Resposta: Um embedding é um vetor de números que representa um token. O modelo aprende esses vetores durante o treino.
+
+Pergunta: O que a atenção faz?
+Resposta: A atenção permite que cada token consulte os tokens anteriores e misture a informação dos que forem mais relevantes.
+
+Pergunta: Por que existe uma máscara causal?
+Resposta: Para impedir que um token veja os tokens futuros. Assim o modelo aprende a prever o próximo token sem trapacear.
+
+Pergunta: O que significa a loss?
+Resposta: A loss mede o tamanho do erro. Quanto menor a loss, maior a probabilidade que o modelo deu ao token correto.
+
+Pergunta: Qual é a loss de um modelo sem treino?
+Resposta: É aproximadamente o logaritmo natural do tamanho do vocabulário, porque o modelo distribui a probabilidade igualmente entre todos os tokens.
+
+Pergunta: O que é perplexidade?
+Resposta: É a exponencial da loss. Ela indica, em média, entre quantos tokens o modelo fica em dúvida a cada passo.
+
+Pergunta: Como o TinyGPT evita o overfitting?
+Resposta: Ele usa dropout, weight decay e parada antecipada, guardando apenas o checkpoint com a menor loss de validação.
+
+Pergunta: O que é a temperatura?
+Resposta: É um número que controla a aleatoriedade da geração. Valores baixos deixam o texto previsível e valores altos deixam o texto mais variado.
+
+Pergunta: O que é o top k?
+Resposta: É o limite de candidatos no sorteio. Com top k igual a dez, o modelo escolhe apenas entre os dez tokens mais prováveis.
+
+Pergunta: O TinyGPT entende o que escreve?
+Resposta: Não. Ele aprende padrões estatísticos de sequência de caracteres. O texto pode parecer coerente, mas o modelo não tem conhecimento nem intenção.
+
+Pergunta: Por que o texto gerado às vezes tem palavras inventadas?
+Resposta: Porque o modelo é pequeno e aprende letra por letra. Quando a confiança é baixa, ele combina pedaços de palavras de forma nova.
+
+Pergunta: Posso treinar com os textos da minha empresa?
+Resposta: Sim. Basta colocar arquivos de texto na pasta de dados brutos, preparar o corpus e rodar o treino novamente.
+
+Pergunta: Quanto tempo leva o treino?
+Resposta: O treino padrão leva alguns minutos em um computador comum. O treino rápido termina em menos de um minuto.
+
+Pergunta: O que fica salvo depois do treino?
+Resposta: Um checkpoint com a configuração, o vocabulário e todos os pesos, além de um relatório com a curva de loss e exemplos de texto gerado.
+
+Pergunta: O que é a janela de contexto?
+Resposta: É a quantidade máxima de tokens que o modelo consegue olhar de uma vez. O que fica fora da janela é esquecido.
+
+Pergunta: O TinyGPT substitui um modelo comercial?
+Resposta: Não. Ele é um protótipo educacional e auditável. Serve para entender os conceitos antes de decidir comprar uma API ou fazer um ajuste fino.

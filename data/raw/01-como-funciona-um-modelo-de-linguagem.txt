@@ -1,0 +1,47 @@
+Um modelo de linguagem é um programa que aprende a prever o próximo pedaço de um texto. Ele lê o começo de uma frase e calcula quais continuações são mais prováveis. Depois escolhe uma delas, acrescenta ao texto e repete o processo.
+
+O texto não entra no modelo como palavras. Primeiro ele passa por um tokenizador, que corta o texto em pedaços chamados tokens. Cada token recebe um número inteiro, o seu id. No TinyGPT, cada caractere é um token: a letra a tem um id, o espaço tem outro id e a quebra de linha tem outro.
+
+O conjunto de todos os tokens que o modelo conhece se chama vocabulário. Se o vocabulário tem oitenta tokens, o modelo precisa escolher, a cada passo, uma entre oitenta classes. Por isso dizemos que prever o próximo token é um problema de classificação com muitas classes.
+
+Um id sozinho não carrega significado. O número doze não é maior nem menor que o número três em nenhum sentido útil. Por isso o modelo troca cada id por um vetor de números, chamado embedding. O embedding é uma linha de uma tabela que o modelo aprende durante o treino.
+
+No começo do treino a tabela de embeddings é aleatória. Com o tempo, tokens que aparecem em situações parecidas acabam com vetores parecidos. As vogais ficam perto umas das outras, os sinais de pontuação formam outro grupo e as letras que costumam começar palavras formam outro.
+
+A ordem dos tokens também importa. A frase o cachorro mordeu o homem não é igual à frase o homem mordeu o cachorro. Para saber a posição de cada token, o modelo soma ao embedding do token um segundo vetor, o embedding de posição. Assim o mesmo caractere na posição um e na posição vinte vira dois vetores diferentes.
+
+Depois dos embeddings vem a atenção. A atenção permite que cada token consulte os tokens anteriores e decida quais deles são importantes naquele momento. É como ler uma frase e voltar os olhos para a palavra que explica a palavra atual.
+
+Para fazer essa consulta, cada token gera três vetores: a pergunta, a chave e o valor. A pergunta diz o que o token está procurando. A chave diz o que cada token oferece. O valor é a informação que será entregue se houver interesse.
+
+O modelo compara a pergunta de um token com as chaves de todos os tokens anteriores. Quanto mais parecidas, maior a nota. As notas passam por uma softmax, que as transforma em pesos positivos que somam um. No fim, o token recebe uma mistura dos valores, ponderada por esses pesos.
+
+Existe uma regra importante: um token não pode olhar para o futuro. Durante o treino o modelo vê a frase inteira, mas cada posição só pode usar o que veio antes dela. Essa regra se chama máscara causal. Sem ela o modelo trapacearia, copiando a resposta que está logo à frente.
+
+O TinyGPT usa várias cabeças de atenção ao mesmo tempo. Cada cabeça aprende a prestar atenção em uma coisa diferente. Uma cabeça pode olhar para o caractere anterior, outra para o começo da palavra e outra para o último espaço.
+
+Depois da atenção, cada posição passa por uma pequena rede chamada camada feed forward. Ela expande o vetor, aplica uma função não linear e o comprime de volta. A atenção mistura informação entre posições; a camada feed forward processa a informação dentro de cada posição.
+
+Atenção e feed forward formam um bloco transformer. O modelo empilha alguns blocos. Em cada bloco existe um atalho chamado conexão residual, que soma a entrada à saída. O atalho ajuda o gradiente a chegar até as primeiras camadas durante o treino.
+
+Antes de cada parte do bloco existe uma normalização de camada. Ela ajusta os números de cada vetor para que tenham média zero e variação parecida. Isso deixa o treino mais estável e evita que os valores cresçam sem controle.
+
+No final, o vetor da última posição passa por uma camada linear que produz uma nota para cada token do vocabulário. Essas notas se chamam logits. A softmax transforma os logits em probabilidades. O token com maior probabilidade é o palpite mais forte do modelo.
+
+Para treinar, o modelo compara essas probabilidades com o token que realmente veio a seguir. A medida usada é a entropia cruzada. Ela vale pouco quando o modelo deu probabilidade alta ao token correto e vale muito quando o modelo deu probabilidade baixa.
+
+Um modelo que não aprendeu nada distribui a probabilidade igualmente entre todos os tokens. Nesse caso a entropia cruzada é igual ao logaritmo natural do tamanho do vocabulário. Com oitenta tokens, o valor inicial esperado é perto de quatro vírgula trinta e oito. Se a loss cai abaixo disso, o modelo está aprendendo alguma coisa.
+
+O gradiente diz em que direção cada peso deve mudar para diminuir a loss. O algoritmo de retropropagação calcula esse gradiente camada por camada, do fim para o começo. Depois um otimizador, como o AdamW, atualiza os pesos com pequenos passos.
+
+O treino repete esse ciclo milhares de vezes: sortear trechos do texto, prever o próximo token em cada posição, medir o erro e ajustar os pesos. A cada tanto, o modelo é avaliado em um texto que ele nunca viu no treino, chamado conjunto de validação.
+
+Quando a loss de treino continua caindo mas a loss de validação começa a subir, o modelo está decorando o texto de treino. Isso se chama overfitting. O TinyGPT guarda o checkpoint com a menor loss de validação e para o treino quando ela deixa de melhorar.
+
+Para gerar texto, o modelo recebe um começo, chamado prompt. Ele calcula as probabilidades do próximo token, sorteia um token, acrescenta ao texto e repete. Esse processo se chama geração autorregressiva, porque cada token novo depende dos tokens que o próprio modelo acabou de escrever.
+
+A temperatura controla o sorteio. Com temperatura baixa, o modelo escolhe quase sempre o token mais provável e o texto fica repetitivo. Com temperatura alta, tokens improváveis ganham chance e o texto fica mais criativo, mas também mais confuso.
+
+O top k limita o sorteio aos k tokens mais prováveis. Assim o modelo não escolhe um token muito improvável só por azar. Juntos, temperatura e top k equilibram coerência e variedade.
+
+O modelo só enxerga uma janela de contexto de tamanho fixo. Se o texto for maior que a janela, os tokens mais antigos são descartados. Por isso um modelo pequeno esquece o começo de um texto longo e pode mudar de assunto no meio de um parágrafo.

@@ -1,0 +1,62 @@
+Pergunta: O que é o TinyGPT?
+Resposta: É um mini modelo de linguagem treinável, escrito em TypeScript, que aprende a continuar textos a partir de um corpus próprio.
+
+Pergunta: O TinyGPT precisa de internet para funcionar?
+Resposta: Não. Depois de instalado, ele treina e gera texto inteiramente no computador local.
+
+Pergunta: O que é um token?
+Resposta: Um token é o menor pedaço de texto que o modelo enxerga. No modo padrão do TinyGPT, cada caractere é um token.
+
+Pergunta: O que é um embedding?
+Resposta: Um embedding é um vetor de números que representa um token. O modelo aprende esses vetores durante o treino.
+
+Pergunta: O que a atenção faz?
+Resposta: A atenção permite que cada token consulte os tokens anteriores e misture a informação dos que forem mais relevantes.
+
+Pergunta: Por que existe uma máscara causal?
+Resposta: Para impedir que um token veja os tokens futuros. Assim o modelo aprende a prever o próximo token sem trapacear.
+
+Pergunta: O que significa a loss?
+Resposta: A loss mede o tamanho do erro. Quanto menor a loss, maior a probabilidade que o modelo deu ao token correto.
+
+Pergunta: Qual é a loss de um modelo sem treino?
+Resposta: É aproximadamente o logaritmo natural do tamanho do vocabulário, porque o modelo distribui a probabilidade igualmente entre todos os tokens.
+
+Pergunta: O que é perplexidade?
+Resposta: É a exponencial da loss. Ela indica, em média, entre quantos tokens o modelo fica em dúvida a cada passo.
+
+Pergunta: O que é overfitting?
+Resposta: É quando o modelo decora o texto de treino e piora em textos novos. A loss de treino cai e a loss de validação sobe.
+
+Pergunta: Como o TinyGPT evita o overfitting?
+Resposta: Ele usa dropout, weight decay e parada antecipada, guardando apenas o checkpoint com a menor loss de validação.
+
+Pergunta: O que é a temperatura?
+Resposta: É um número que controla a aleatoriedade da geração. Valores baixos deixam o texto previsível e valores altos deixam o texto mais variado.
+
+Pergunta: O que é o top k?
+Resposta: É o limite de candidatos no sorteio. Com top k igual a dez, o modelo escolhe apenas entre os dez tokens mais prováveis.
+
+Pergunta: O TinyGPT entende o que escreve?
+Resposta: Não. Ele aprende padrões estatísticos de sequência de caracteres. O texto pode parecer coerente, mas o modelo não tem conhecimento nem intenção.
+
+Pergunta: Por que o texto gerado às vezes tem palavras inventadas?
+Resposta: Porque o modelo é pequeno e aprende letra por letra. Quando a confiança é baixa, ele combina pedaços de palavras de forma nova.
+
+Pergunta: Posso treinar com os textos da minha empresa?
+Resposta: Sim. Basta colocar arquivos de texto na pasta de dados brutos, preparar o corpus e rodar o treino novamente.
+
+Pergunta: Quanto tempo leva o treino?
+Resposta: O treino padrão leva alguns minutos em um computador comum. O treino rápido termina em menos de um minuto.
+
+Pergunta: O que fica salvo depois do treino?
+Resposta: Um checkpoint com a configuração, o vocabulário e todos os pesos, além de um relatório com a curva de loss e exemplos de texto gerado.
+
+Pergunta: O que é a janela de contexto?
+Resposta: É a quantidade máxima de tokens que o modelo consegue olhar de uma vez. O que fica fora da janela é esquecido.
+
+Pergunta: Qual a diferença entre o tokenizador de caracteres e o BPE?
+Resposta: O tokenizador de caracteres usa uma letra por token. O BPE junta pares de símbolos frequentes e cria tokens maiores, como sílabas e palavras curtas.
+
+Pergunta: O TinyGPT substitui um modelo comercial?
+Resposta: Não. Ele é um protótipo educacional e auditável. Serve para entender os conceitos antes de decidir comprar uma API ou fazer um ajuste fino.

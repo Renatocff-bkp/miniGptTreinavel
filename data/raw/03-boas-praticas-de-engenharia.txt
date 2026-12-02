@@ -1,0 +1,39 @@
+Um bom código é escrito para pessoas, não só para computadores. O computador entende qualquer nome de variável, mas a próxima pessoa que abrir o arquivo precisa entender a intenção. Prefira nomes que expliquem o que o valor representa.
+
+Funções pequenas são mais fáceis de testar e de entender. Quando uma função começa a fazer muitas coisas, divida o trabalho em partes com nomes claros. Cada parte deve ter uma responsabilidade bem definida.
+
+Separe as regras do negócio dos detalhes de infraestrutura. A regra que calcula um valor não deve saber se os dados vieram de um arquivo, de um banco de dados ou de uma requisição. Essa separação permite trocar a infraestrutura sem reescrever a regra.
+
+No TinyGPT, a camada de domínio contém o tensor, as camadas da rede, a loss, o otimizador e os tokenizadores. Ela não lê arquivos nem escreve no terminal. A camada de aplicação organiza os casos de uso, como treinar, avaliar e gerar texto.
+
+A camada de infraestrutura cuida de arquivos e checkpoints. A camada de interface recebe os comandos do terminal e mostra os resultados. Cada camada conhece apenas a camada de dentro, nunca a de fora.
+
+Testes automatizados protegem o código contra regressões. Um teste deve ser rápido, independente e fácil de ler. Quando um teste falha, a mensagem precisa dizer o que era esperado e o que aconteceu.
+
+Em redes neurais, um teste muito útil é a verificação do gradiente. O teste muda um peso por um valor muito pequeno, mede quanto a loss mudou e compara com o gradiente calculado pela retropropagação. Se os dois números forem parecidos, a derivada está correta.
+
+Revisões de código não servem para encontrar culpados. Elas espalham conhecimento pelo time e encontram problemas antes que cheguem ao usuário. Comente o código, não a pessoa, e explique o motivo de cada sugestão.
+
+Mudanças pequenas são revisadas com mais cuidado do que mudanças enormes. Prefira enviar várias alterações curtas, cada uma com um objetivo claro, a enviar uma única alteração com centenas de arquivos.
+
+Toda alteração deve manter o projeto funcionando. Antes de enviar, rode os testes e a verificação de tipos. Se algo quebrou, conserte antes de pedir revisão.
+
+Configurações não devem ficar espalhadas pelo código. Concentre os valores ajustáveis em um único lugar e dê nomes descritivos a eles. Assim fica fácil experimentar novos valores sem procurar números perdidos em vários arquivos.
+
+Resultados de experimentos precisam ser reproduzíveis. Fixe a semente dos números aleatórios, registre os hiperparâmetros usados e guarde as métricas. Um experimento que ninguém consegue repetir não serve como evidência.
+
+Documentação boa responde às perguntas de quem chega ao projeto: o que ele faz, como instalar, como executar e quais são os limites. Um exemplo que funciona vale mais do que três parágrafos de explicação.
+
+Mensagens de erro também são documentação. Um erro bom diz o que deu errado e sugere o próximo passo. Por exemplo, se o checkpoint não existe, a mensagem deve sugerir rodar o treino.
+
+Desempenho importa, mas primeiro o código precisa estar correto. Meça antes de otimizar e otimize apenas a parte que realmente consome tempo. No TinyGPT, a multiplicação de matrizes é a parte mais cara do treino.
+
+Dependências externas trazem facilidade e também riscos. Cada biblioteca nova precisa de atualização, pode ter falhas de segurança e aumenta o tamanho do projeto. O TinyGPT foi escrito sem bibliotecas de aprendizado de máquina para que cada conta fique visível.
+
+Logs ajudam a entender o que um programa fez. Registre eventos importantes com informação suficiente para investigar um problema, mas nunca registre senhas ou dados pessoais.
+
+Quando um sistema falha, a primeira tarefa é reduzir o impacto para o usuário. Depois o time investiga a causa, corrige o problema e escreve o relatório. Pressa para encontrar a causa antes de conter o problema costuma piorar a situação.
+
+Automatize tarefas repetitivas. Se um comando precisa ser executado sempre na mesma ordem, transforme a sequência em um script. Scripts documentam o processo e evitam esquecimentos.
+
+Aprender é parte do trabalho de engenharia. Reserve tempo para ler código de outras pessoas, estudar fundamentos e experimentar ideias novas em protótipos pequenos, como este mini modelo de linguagem.

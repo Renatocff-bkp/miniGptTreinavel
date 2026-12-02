@@ -1,0 +1,41 @@
+Bem-vindo à Vila Lumen, uma empresa fictícia de tecnologia criada para este estudo. Este manual reúne as regras do dia a dia, os canais de contato e as boas práticas do time. Leia com calma e guarde o link para consultar sempre que precisar.
+
+O horário de trabalho é flexível. Cada pessoa organiza a própria agenda, desde que esteja disponível entre dez da manhã e quatro da tarde para reuniões e conversas com o time. Fora desse período, cada um decide o melhor horário para trabalhar com foco.
+
+O trabalho remoto é permitido até três dias por semana. Os dias de escritório são terça e quinta, quando acontecem as reuniões de planejamento e os encontros entre as equipes. Quem precisar trabalhar de casa em um dia de escritório deve avisar o líder com antecedência.
+
+As férias podem ser divididas em até três períodos. Um dos períodos precisa ter pelo menos quatorze dias. O pedido de férias deve ser feito com trinta dias de antecedência no portal interno, para que o time consiga reorganizar as entregas.
+
+Toda segunda-feira acontece a reunião de alinhamento, que dura no máximo trinta minutos. Cada pessoa conta o que pretende entregar na semana e se existe algum bloqueio. A reunião não serve para resolver problemas longos; esses assuntos seguem em conversas separadas.
+
+As dúvidas sobre benefícios devem ser enviadas para a equipe de pessoas pelo canal de atendimento interno. O prazo de resposta é de até dois dias úteis. Em casos urgentes, o líder imediato pode ajudar a encaminhar o pedido.
+
+O vale-refeição é creditado no último dia útil de cada mês. O plano de saúde cobre o colaborador e seus dependentes, sem custo adicional. O auxílio para trabalho remoto ajuda a pagar internet e energia nos dias em que a pessoa trabalha de casa.
+
+Os equipamentos de trabalho são emprestados pela empresa. Cada pessoa recebe um computador, um monitor e um fone de ouvido. Em caso de defeito, abra um chamado para o suporte técnico e não tente consertar o equipamento sozinho.
+
+As senhas são pessoais e não devem ser compartilhadas. Use o gerenciador de senhas da empresa e ative a verificação em duas etapas em todas as contas de trabalho. Se suspeitar de um acesso estranho, avise a equipe de segurança imediatamente.
+
+Dados de clientes nunca devem ser copiados para computadores pessoais nem enviados por aplicativos de mensagem. Quando for preciso compartilhar uma informação sensível, use as pastas protegidas da empresa e conceda acesso apenas a quem realmente precisa.
+
+O programa de mentoria acompanha cada pessoa nova durante os três primeiros meses. A mentora ou o mentor ajuda com dúvidas técnicas, apresenta as pessoas do time e explica como as decisões são tomadas. As conversas de mentoria acontecem uma vez por semana.
+
+A avaliação de desempenho acontece duas vezes por ano. Ela considera as entregas, a colaboração com o time e o desenvolvimento de novas habilidades. Antes da conversa com o líder, cada pessoa preenche uma autoavaliação curta.
+
+A empresa oferece um orçamento anual para cursos, livros e conferências. Para usar o orçamento, basta registrar o pedido no portal e explicar como o aprendizado ajuda no trabalho. Depois do curso, a pessoa compartilha um resumo do que aprendeu com o time.
+
+Na Vila Lumen, errar faz parte do processo. Quando algo dá errado em produção, o time escreve um relatório sem culpados, descrevendo o que aconteceu, o impacto e o que será feito para evitar que o problema se repita. O objetivo é melhorar o sistema, não apontar pessoas.
+
+As decisões importantes são registradas em documentos curtos, com o contexto, as opções avaliadas e a escolha final. Assim qualquer pessoa pode entender por que uma decisão foi tomada, mesmo meses depois.
+
+A comunicação escrita é preferida para assuntos que não são urgentes. Mensagens claras economizam reuniões. Antes de enviar uma mensagem, revise se ela responde a três perguntas: o que aconteceu, o que você precisa e até quando.
+
+O canal geral é usado para avisos que interessam a toda a empresa. Conversas de projeto acontecem nos canais de cada equipe. Mensagens diretas são reservadas para assuntos pessoais ou rápidos.
+
+Cada equipe tem autonomia para escolher suas ferramentas, desde que respeite as regras de segurança e de privacidade. Ferramentas novas que guardam dados de clientes precisam passar por uma revisão da equipe de segurança antes de serem usadas.
+
+O escritório tem salas silenciosas para quem precisa de concentração e salas de reunião que podem ser reservadas pelo calendário. A cozinha é compartilhada; lave a sua louça e mantenha a geladeira organizada.
+
+Em caso de dúvida sobre qualquer regra deste manual, pergunte. Ninguém espera que uma pessoa nova saiba tudo no primeiro dia. Perguntar cedo evita retrabalho e ajuda a melhorar este próprio manual.
+
+O protótipo de inteligência artificial da Vila Lumen é o TinyGPT. Ele foi criado para que o time entenda como um modelo de linguagem funciona por dentro antes de contratar serviços caros. O TinyGPT roda em qualquer computador e pode ser treinado com os textos da própria empresa.

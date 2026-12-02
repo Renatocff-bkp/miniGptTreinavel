@@ -1,0 +1,15 @@
+{
+  "documents": [
+    "01-como-funciona-um-modelo-de-linguagem.txt",
+    "02-manual-do-colaborador.txt",
+    "03-boas-praticas-de-engenharia.txt",
+    "04-contos-curtos.txt",
+    "05-perguntas-frequentes.txt"
+  ],
+  "trainParagraphs": 96,
+  "validationParagraphs": 10,
+  "trainCharacters": 21703,
+  "validationCharacters": 2200,
+  "distinctCharacters": 69,
+  "validationEvery": 10
+}
